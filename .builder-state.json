@@ -1,6 +1,6 @@
 {
-  "phase": "scaffold_cloned",
-  "updated_at": "2026-06-28T06:34:29.253330+00:00",
+  "phase": "github_push_started",
+  "updated_at": "2026-06-28T06:56:35.914482+00:00",
   "slug": "swiss-digital-counsel",
   "type": "service",
   "package": "neuroswiss.strategy.catalog",
@@ -12,6 +12,15 @@
   "domain": "https://neuro-swiss.digital",
   "company": "NEURO SWISS AI LTD",
   "repo_url": "https://github.com/ArtCode379/swiss-digital-counsel",
-  "quality_status": "not_run",
-  "build_status": "not_run"
+  "quality_status": "passed",
+  "build_status": "passed",
+  "icon_primary": "#1565C0",
+  "icon_status": "imagegen_session_extract",
+  "icon_error": "generate-icon.sh exited 1",
+  "quality_attempt": 2,
+  "quality_errors": 0,
+  "quality_result_file": "/tmp/swiss-digital-counsel/quality-result.txt",
+  "build_attempt": 2,
+  "build_exit_code": 0,
+  "build_result_file": "/tmp/swiss-digital-counsel/build-result.txt"
 }

@@ -2,10 +2,20 @@ package neuroswiss.strategy.catalog.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val SVQEFPrimary = Color(0xFF1565C0)
+val SVQEFAccent = Color(0xFF00ACC1)
+val SVQEFBackground = Color(0xFFF6F8FB)
+val SVQEFSurface = Color(0xFFFFFFFF)
+val SVQEFOnPrimary = Color(0xFFFFFFFF)
+val SVQEFOnSurface = Color(0xFF17212B)
+val SVQEFMuted = Color(0xFF607080)
+val SVQEFBorder = Color(0xFFD7E0EA)
+val SVQEFGradientStart = Color(0xFF1565C0)
+val SVQEFGradientEnd = Color(0xFF00ACC1)
+val SVQEFSuccess = Color(0xFF2E7D32)
+val SVQEFWarning = Color(0xFFE65100)
+val SVQEFChipBackground = Color(0xFFE8F4FF)
+val SVQEFChipContent = Color(0xFF0D4F99)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val SVQEFDarkBackground = Color(0xFF101820)
+val SVQEFDarkSurface = Color(0xFF17212B)

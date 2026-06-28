@@ -96,7 +96,16 @@ fun AppNavHost(
         }
 
         composable<NavRoute.Bookings> {
-            BookingsScreen()
+            BookingsScreen(
+                onBrowseServices = {
+                    navController.navigate(NavRoute.Home) {
+                        popUpTo(NavRoute.Home) {
+                            inclusive = true
+                        }
+                        launchSingleTop = true
+                    }
+                }
+            )
         }
 
         composable<NavRoute.Settings> {
