@@ -1,0 +1,17 @@
+{
+  "phase": "scaffold_cloned",
+  "updated_at": "2026-06-28T06:34:29.253330+00:00",
+  "slug": "swiss-digital-counsel",
+  "type": "service",
+  "package": "neuroswiss.strategy.catalog",
+  "prefix": "SVQEF",
+  "app_name": "Swiss Digital Counsel",
+  "task_gid": "1214166004686789",
+  "task_name": "GB GW2 C335 - отлега 7 дней",
+  "asana_url": "https://app.asana.com/1/1208304498069546/project/1211782465256228/task/1214166004686789",
+  "domain": "https://neuro-swiss.digital",
+  "company": "NEURO SWISS AI LTD",
+  "repo_url": "https://github.com/ArtCode379/swiss-digital-counsel",
+  "quality_status": "not_run",
+  "build_status": "not_run"
+}
