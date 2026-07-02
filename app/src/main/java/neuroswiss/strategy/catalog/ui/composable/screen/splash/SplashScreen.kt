@@ -87,7 +87,7 @@ fun SplashScreenContent(
                 .scale(scale),
         ) {
             Image(
-                painter = painterResource(R.drawable.svqef_ic_launcher_foreground),
+                painter = painterResource(R.drawable.icon),
                 contentDescription = stringResource(R.string.svqef_app_name),
                 modifier = Modifier.size(112.dp),
             )

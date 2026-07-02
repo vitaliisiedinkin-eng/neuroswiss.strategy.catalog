@@ -23,6 +23,7 @@ import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -65,7 +66,6 @@ fun CheckoutScreen(
     val emailInvalidState by viewModel.emailInvalidState.collectAsStateWithLifecycle()
     val service = remember(serviceId) { serviceRepository.getById(serviceId) }
 
-    var phone by remember { mutableStateOf("") }
     var selectedDate by remember { mutableStateOf("") }
     var notes by remember { mutableStateOf("") }
 
@@ -74,7 +74,6 @@ fun CheckoutScreen(
             viewModel.customerFirstName.isNotEmpty() &&
                     viewModel.customerLastName.isNotEmpty() &&
                     viewModel.customerEmail.isNotEmpty() &&
-                    phone.isNotEmpty() &&
                     selectedDate.isNotEmpty()
         }
     }
@@ -91,7 +90,6 @@ fun CheckoutScreen(
         customerFirstName = viewModel.customerFirstName,
         customerLastName = viewModel.customerLastName,
         customerEmail = viewModel.customerEmail,
-        phone = phone,
         selectedDate = selectedDate,
         notes = notes,
         isEmailInvalid = emailInvalidState,
@@ -101,7 +99,6 @@ fun CheckoutScreen(
         onFirstNameChanged = viewModel::updateCustomerFirstName,
         onLastNameChanged = viewModel::updateCustomerLastName,
         onEmailChanged = viewModel::updateCustomerEmail,
-        onPhoneChanged = { phone = it },
         onSelectedDateChanged = { selectedDate = it },
         onNotesChanged = { notes = it },
         onPlaceBookingButtonClick = { viewModel.placeBooking(serviceId) }
@@ -115,7 +112,6 @@ private fun CheckoutContent(
     customerFirstName: String,
     customerLastName: String,
     customerEmail: String,
-    phone: String,
     selectedDate: String,
     notes: String,
     isEmailInvalid: Boolean,
@@ -125,7 +121,6 @@ private fun CheckoutContent(
     onFirstNameChanged: (String) -> Unit,
     onLastNameChanged: (String) -> Unit,
     onEmailChanged: (String) -> Unit,
-    onPhoneChanged: (String) -> Unit,
     onSelectedDateChanged: (String) -> Unit,
     onNotesChanged: (String) -> Unit,
     onPlaceBookingButtonClick: () -> Unit,
@@ -176,13 +171,6 @@ private fun CheckoutContent(
             )
         }
         CheckoutTextField(
-            input = phone,
-            onInputChange = onPhoneChanged,
-            labelText = "Phone",
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-            modifier = Modifier.fillMaxWidth(),
-        )
-        CheckoutTextField(
             input = customerEmail,
             onInputChange = onEmailChanged,
             labelText = "Email",
@@ -196,7 +184,9 @@ private fun CheckoutContent(
             readOnly = true,
             label = { Text("Preferred date") },
             trailingIcon = {
-                Icon(Icons.Outlined.CalendarMonth, contentDescription = "Open calendar")
+                IconButton(onClick = { showDatePicker = true }) {
+                    Icon(Icons.Outlined.CalendarMonth, contentDescription = "Choose date")
+                }
             },
             modifier = Modifier
                 .fillMaxWidth()

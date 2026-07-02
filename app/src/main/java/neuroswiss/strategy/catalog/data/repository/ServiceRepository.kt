@@ -17,7 +17,7 @@ class ServiceRepository {
             provider = "NEURO SWISS AI LTD Strategy Office",
             features = listOf("Architecture and process review", "Executive findings brief", "90-day action roadmap", "Risk and dependency register"),
             availableTime = listOf(LocalTime.of(9, 0), LocalTime.of(11, 30), LocalTime.of(15, 0)),
-            imageUrl = "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
+            imageUrl = "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=1200&q=80",
         ),
         ServiceModel(
             id = 2,
@@ -29,7 +29,7 @@ class ServiceRepository {
             provider = "Security Consulting Desk",
             features = listOf("Controls maturity scoring", "Threat exposure analysis", "Board-ready security summary", "Remediation backlog"),
             availableTime = listOf(LocalTime.of(10, 0), LocalTime.of(13, 0), LocalTime.of(16, 0)),
-            imageUrl = "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+            imageUrl = "https://images.unsplash.com/photo-1768839721176-2fa91fdce725?auto=format&fit=crop&w=1200&q=80",
         ),
         ServiceModel(
             id = 3,
@@ -41,7 +41,7 @@ class ServiceRepository {
             provider = "Cloud Architecture Team",
             features = listOf("Application portfolio mapping", "Target landing-zone plan", "Cost-control model", "Migration wave schedule"),
             availableTime = listOf(LocalTime.of(9, 30), LocalTime.of(14, 0), LocalTime.of(17, 0)),
-            imageUrl = "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+            imageUrl = "https://images.unsplash.com/photo-1690627931320-16ac56eb2588?auto=format&fit=crop&w=1200&q=80",
         ),
         ServiceModel(
             id = 4,

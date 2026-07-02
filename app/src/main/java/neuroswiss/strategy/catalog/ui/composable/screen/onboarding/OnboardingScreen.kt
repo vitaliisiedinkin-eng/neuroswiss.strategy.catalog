@@ -161,7 +161,7 @@ private fun OnboardingScreenContent(
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
-                            .size(156.dp, 120.dp)
+                            .height(320.dp)
                             .clip(RoundedCornerShape(8.dp)),
                     )
                 }

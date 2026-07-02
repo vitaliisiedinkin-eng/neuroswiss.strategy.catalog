@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -26,9 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -96,8 +91,6 @@ private fun ServicesDetailsPopulated(
     modifier: Modifier = Modifier,
     onNavigateToCheckout: (serviceId: Int) -> Unit,
 ) {
-    var selectedSlot by remember { mutableStateOf(service.availableTime?.firstOrNull()) }
-
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(18.dp),
@@ -187,30 +180,6 @@ private fun ServicesDetailsPopulated(
                         )
                         Text(feature, style = MaterialTheme.typography.bodyMedium)
                     }
-                }
-            }
-        }
-
-        item {
-            Column(
-                modifier = Modifier.padding(horizontal = 18.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Text("Availability", style = MaterialTheme.typography.titleMedium)
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(service.availableTime.orEmpty()) { time ->
-                        AssistChip(
-                            onClick = { selectedSlot = time },
-                            label = { Text(time.format(DateTimeFormatter.ofPattern("HH:mm"))) },
-                        )
-                    }
-                }
-                selectedSlot?.let { slot ->
-                    Text(
-                        text = "Selected preview slot: ${slot.format(DateTimeFormatter.ofPattern("HH:mm"))}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = SVQEFMuted,
-                    )
                 }
             }
         }

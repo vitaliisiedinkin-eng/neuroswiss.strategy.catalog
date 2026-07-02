@@ -25,9 +25,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import neuroswiss.strategy.catalog.R
 import neuroswiss.strategy.catalog.ui.theme.SVQEFMuted
+import neuroswiss.strategy.catalog.ui.theme.ServiceSkeletonTheme
 
 @Composable
 fun SettingsScreen(modifier: Modifier = Modifier) {
@@ -44,8 +46,7 @@ fun SettingsScreenContent(modifier: Modifier = Modifier) {
 
     Column(
         modifier = modifier
-            .fillMaxSize()
-            .padding(16.dp),
+            .fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         SettingsSection(title = "About") {
@@ -59,18 +60,10 @@ fun SettingsScreenContent(modifier: Modifier = Modifier) {
             )
         }
 
-        SettingsSection(title = "Legal") {
-            TextButton(
-                onClick = { openUrl(supportUrl) },
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Icon(Icons.Outlined.Policy, contentDescription = null)
-                Text("Privacy and service terms", modifier = Modifier.padding(start = 8.dp))
-            }
-        }
-
         Card(
-            shape = RoundedCornerShape(8.dp),
+            modifier = Modifier.padding(horizontal = 16.dp),
+            shape = RoundedCornerShape(16.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
         ) {
             Column(
@@ -109,8 +102,8 @@ fun SettingsScreenContent(modifier: Modifier = Modifier) {
 @Composable
 private fun SettingsSection(title: String, content: @Composable () -> Unit) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 16.dp).padding(horizontal = 16.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
     ) {
@@ -134,4 +127,10 @@ private fun SettingsRow(label: String, value: String) {
         Text(label, style = MaterialTheme.typography.bodyMedium, color = SVQEFMuted)
         Text(value, style = MaterialTheme.typography.labelLarge)
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SettingScreenPreview() {
+    ServiceSkeletonTheme { SettingsScreen() }
 }

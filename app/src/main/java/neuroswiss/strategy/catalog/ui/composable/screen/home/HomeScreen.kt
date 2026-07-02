@@ -18,12 +18,14 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.outlined.Analytics
 import androidx.compose.material.icons.outlined.CloudQueue
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -32,6 +34,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -98,8 +104,10 @@ private fun ServicesPopulated(
     modifier: Modifier = Modifier,
     onNavigateToServiceDetails: (serviceId: Int) -> Unit,
 ) {
-    val categories = services.distinctBy { it.category }
+    val categories = services.map { it.category }
     val nearest = services.first()
+    var selectedCategory by remember { mutableStateOf<String?>(null) }
+    val filteredServices = selectedCategory?.let { cat -> services.filter { it.category == cat } } ?: services
 
     LazyColumn(
         modifier = modifier
@@ -108,7 +116,7 @@ private fun ServicesPopulated(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item {
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(16.dp))
             NextAvailableBanner(nearest)
         }
 
@@ -120,7 +128,11 @@ private fun ServicesPopulated(
             Spacer(Modifier.height(10.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(categories) { service ->
-                    CategoryCard(service)
+                    CategoryCard(
+                        category = service,
+                        selected = selectedCategory == service,
+                        onClick = { selectedCategory = if (selectedCategory == service) null else service }
+                    )
                 }
             }
         }
@@ -132,22 +144,11 @@ private fun ServicesPopulated(
             )
         }
 
-        items(services, key = { it.id }) { service ->
+        items(filteredServices, key = { it.id }) { service ->
             ServiceCard(
                 service = service,
                 onClick = { onNavigateToServiceDetails(service.id) },
             )
-        }
-
-        item {
-            SectionTitle("Portfolio")
-            PortfolioRow(services = services.take(3), onNavigateToServiceDetails = onNavigateToServiceDetails)
-        }
-
-        item {
-            SectionTitle("Knowledge base")
-            KnowledgeBase(onNavigateToServiceDetails = onNavigateToServiceDetails)
-            Spacer(Modifier.height(12.dp))
         }
     }
 }
@@ -185,28 +186,32 @@ private fun NextAvailableBanner(service: ServiceModel) {
 }
 
 @Composable
-private fun CategoryCard(service: ServiceModel) {
+private fun CategoryCard(category: String, selected: Boolean, onClick: () -> Unit) {
     Card(
-        shape = RoundedCornerShape(8.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
+        ),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        onClick = onClick,
     ) {
         Column(
-            modifier = Modifier
-                .size(width = 132.dp, height = 112.dp)
-                .padding(12.dp),
-            verticalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.padding(4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Icon(
-                imageVector = iconFor(service.category),
+                imageVector = iconFor(category),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(34.dp),
+                modifier = Modifier
+                    .padding(4.dp)
+                    .size(28.dp)
             )
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = service.category,
-                style = MaterialTheme.typography.labelLarge,
-                maxLines = 2,
+                text = category,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -273,91 +278,7 @@ private fun ServiceCard(service: ServiceModel, onClick: () -> Unit) {
     }
 }
 
-@Composable
-private fun SectionTitle(title: String) {
-    Text(
-        text = title,
-        style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.padding(top = 4.dp, bottom = 10.dp),
-    )
-}
 
-@Composable
-private fun PortfolioRow(
-    services: List<ServiceModel>,
-    onNavigateToServiceDetails: (serviceId: Int) -> Unit,
-) {
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        items(services) { service ->
-            Card(
-                modifier = Modifier
-                    .size(width = 238.dp, height = 170.dp)
-                    .clickable { onNavigateToServiceDetails(service.id) },
-                shape = RoundedCornerShape(8.dp),
-            ) {
-                Box {
-                    AsyncImage(
-                        model = service.imageUrl,
-                        contentDescription = null,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .aspectRatio(1.4f),
-                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                    )
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(androidx.compose.ui.graphics.Color.Transparent, androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.72f))
-                                )
-                            )
-                    )
-                    Text(
-                        text = when (service.id) {
-                            1 -> "European SaaS roadmap reset"
-                            2 -> "Security controls uplift"
-                            else -> "Cloud operating model launch"
-                        },
-                        color = androidx.compose.ui.graphics.Color.White,
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .padding(12.dp),
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun KnowledgeBase(onNavigateToServiceDetails: (serviceId: Int) -> Unit) {
-    val articles = listOf(
-        Triple("AI governance before pilots", "Define ownership, review gates, and model-use policies before teams scale experiments.", 5),
-        Triple("Cloud cost drift signals", "Watch idle environments, unchecked data egress, and duplicated monitoring tools during migration.", 3),
-        Triple("Digital audit evidence", "Keep controls, integration maps, and recovery tests current so audit work is not recreated every quarter.", 6),
-    )
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        articles.forEach { (title, body, serviceId) ->
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { onNavigateToServiceDetails(serviceId) },
-                shape = RoundedCornerShape(8.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(title, style = MaterialTheme.typography.titleMedium)
-                    Text(body, style = MaterialTheme.typography.bodyMedium, color = SVQEFMuted)
-                }
-            }
-        }
-    }
-}
 
 private fun iconFor(category: String): ImageVector {
     return when {

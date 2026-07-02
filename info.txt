@@ -1,0 +1,6 @@
+name=Swiss Digital Counsel
+bundle=neuroswiss.strategy.catalog
+organization=NEURO SWISS AI LTD
+alias=key
+pwd=!B-):AS_5EM*F!Y^
+key-pwd=!R<*W#wCCdb%Ks%s
